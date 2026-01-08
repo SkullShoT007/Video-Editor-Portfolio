@@ -1,38 +1,140 @@
-.App {
-  text-align: center;
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.nav-element {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.nav-element .text {
+  display: block;
+  transition: transform 0.7s ease-out;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.nav-element::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(100%);
+  transition: transform 0.7s ease-out;
+}
+
+.nav-element:hover .text {
+  transform: translateY(-100%);
+}
+
+.nav-element:hover::after {
+  transform: translateY(0);
+}
+.contact {
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem; /* space between text and arrow */
+}
+
+.arrow {
+    display: inline-block; /* ensure transform works */
+    transition: transform 0.7s ease-out;
+}
+
+.contact:hover .arrow {
+    transform: translateX(10px) translateY(-2px);
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 1.5s ease-out forwards;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.name, .intro{
+    animation: fadeIn 1s ease-out forwards;
+}
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.navbar--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.pfp {
+    animation: cropReveal 1s ease-in-out forwards;
 }
 
-.App-link {
-  color: #61dafb;
+.reveal {
+  animation:
+    moveUp 0.6s ease-out forwards,
+    cropReveal 0.6s ease-out forwards;
+  animation-delay: 0s, 0.3s; /* clip-path starts late */
 }
 
-@keyframes App-logo-spin {
+@keyframes moveUp {
   from {
-    transform: rotate(0deg);
+    transform: translateY(20px);
   }
   to {
-    transform: rotate(360deg);
+    transform: translateY(0);
   }
 }
+
+@keyframes cropReveal {
+  from {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    transform: translatey(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translatey(0px);
+    opacity: 1;
+  }
+}
+
+.line {
+  display: block;       /* ensures each line is block */
+  opacity: 0;           /* start hidden */
+  transform: translateY(20px);
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* stagger using nth-child */
+.line:nth-child(1) { animation-delay: 0s; }
+.line:nth-child(2) { animation-delay: 0.2s; }
+.line:nth-child(3) { animation-delay: 0.4s; }
+.line:nth-child(4) { animation-delay: 0.6s; }
+.line:nth-child(5) { animation-delay: 0.8s; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+
+  border-radius: 16px;
+
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+
